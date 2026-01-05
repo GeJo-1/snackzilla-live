@@ -1,0 +1,50 @@
+/* --- ANIMATIONS.CSS --- */
+
+/* 1. The Flying Food Particle */
+.flying-img {
+    position: fixed;
+    z-index: 9999;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    pointer-events: none; /* Let clicks pass through */
+    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1); /* Smooth ease-out */
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.5); /* Glowing Green Trail */
+}
+
+/* 2. Cart Bump Effect (When food hits it) */
+@keyframes cart-bump {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); color: var(--zilla-green); }
+    100% { transform: scale(1); }
+}
+
+.bump {
+    animation: cart-bump 0.3s ease;
+}
+
+/* 3. Button Click Ripple */
+.add-btn:active {
+    transform: scale(0.95);
+}
+
+/* 4. Page Load Fade In */
+body {
+    animation: fadeInPage 0.5s ease-out;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 5. Modal Pop In */
+@keyframes modalPop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content {
+    animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}

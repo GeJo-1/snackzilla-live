@@ -1,0 +1,311 @@
+/* Inherit from base.css */
+body {
+    background-color: #111;
+    color: white;
+    overflow-x: hidden;
+}
+
+.admin-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #333;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.clock {
+    font-family: 'Courier New', monospace;
+    font-size: 1.5rem;
+    color: var(--zilla-green);
+    border: 1px solid var(--zilla-green);
+    padding: 5px 15px;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.reset-btn {
+    background: #333;
+    color: #888;
+    border: 1px solid #444;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 0.8rem;
+}
+.reset-btn:hover { background: #550000; color: white; border-color: red; }
+
+/* STATS BOARD */
+.stats-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: #222;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #333;
+}
+
+.stat-card.highlight {
+    border-color: var(--zilla-orange);
+    background: rgba(255, 69, 0, 0.1);
+}
+
+.big-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    font-family: 'Anton', sans-serif;
+    display: block;
+    margin-top: 10px;
+}
+
+/* COLUMNS */
+.order-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    min-height: 60vh;
+}
+
+@media (max-width: 768px) {
+    .order-board { grid-template-columns: 1fr; }
+}
+
+.board-column {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 15px;
+    border: 1px solid #333;
+}
+
+/* Column Specifics */
+.col-new { border-top: 4px solid #666; }
+.col-cooking { border-top: 4px solid var(--zilla-orange); background: rgba(255, 69, 0, 0.05); }
+.col-done { border-top: 4px solid var(--zilla-green); }
+
+.col-title {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* ORDER CARDS */
+.admin-order-card {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.order-items {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.order-time {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    font-family: monospace;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+}
+
+.action-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.btn-cook { background: var(--zilla-orange); color: white; width: 70%; }
+.btn-done { background: var(--zilla-green); color: black; width: 70%; }
+.btn-del { background: transparent; color: #666; border: 1px solid #444; }
+.btn-del:hover { background: #550000; color: white; border-color: red; }
+
+/* MODAL */
+.manual-add-btn {
+    width: 100%;
+    padding: 12px;
+    background: #333;
+    color: var(--zilla-green);
+    border: 1px dashed var(--zilla-green);
+    margin-bottom: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.manual-add-btn:hover { background: rgba(57, 255, 20, 0.1); }
+
+.admin-modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: #222;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 12px;
+    border: 1px solid #444;
+}
+
+.admin-input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 20px 0;
+    background: #111;
+    border: 1px solid #444;
+    color: white;
+    font-size: 1rem;
+    border-radius: 5px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.save-btn { flex: 2; background: var(--zilla-green); color: black; padding: 12px; border:none; font-weight:bold; cursor:pointer; }
+.cancel-btn { flex: 1; background: transparent; color: white; border: 1px solid #666; padding: 12px; cursor:pointer; }
+
+.hidden { display: none; }
+
+/* --- CUSTOM ALERTS & MODALS --- */
+
+/* 1. TOAST NOTIFICATION (For Success/Info) */
+.zilla-toast {
+    position: fixed;
+    top: -100px; /* Start hidden above screen */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a1a;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    border: 1px solid var(--zilla-green);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    z-index: 9999;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.zilla-toast.show {
+    top: 30px; /* Slide down */
+}
+
+.zilla-toast.success { border-color: var(--zilla-green); color: var(--zilla-green); }
+.zilla-toast.error { border-color: red; color: red; }
+
+
+/* 2. CONFIRM DIALOG (For Dangerous Actions) */
+.zilla-dialog-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(5px);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.2s ease;
+}
+
+.zilla-dialog-box {
+    background: #222;
+    border: 2px solid #444;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    transform: scale(0.9);
+    animation: scaleUp 0.2s forwards;
+}
+
+@keyframes scaleUp { to { transform: scale(1); } }
+
+.zilla-dialog-title {
+    font-size: 1.5rem;
+    font-family: 'Anton', sans-serif;
+    margin-bottom: 10px;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.zilla-dialog-msg {
+    color: #ccc;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.zilla-dialog-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-dialog-confirm {
+    background: var(--zilla-green);
+    color: black;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-dialog-confirm.danger { background: red; color: white; }
+
+.btn-dialog-cancel {
+    background: transparent;
+    border: 1px solid #666;
+    color: #888;
+    padding: 10px 25px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.btn-dialog-cancel:hover { color: white; border-color: white; }

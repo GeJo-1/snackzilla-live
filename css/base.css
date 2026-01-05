@@ -1,0 +1,59 @@
+/* Import Google Fonts - 'Anton' for Headers (Monster feel), 'Inter' for reading */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600&display=swap');
+
+:root {
+    /* Brand Colors */
+    --zilla-black: #0d0d0d;       /* Deepest Black */
+    --zilla-dark: #1a1a1a;        /* Card Background */
+    --zilla-green: #39ff14;       /* Radioactive Green (Main Action) */
+    --zilla-orange: #ff4500;      /* Atomic Orange (Alerts/Hot) */
+    --zilla-white: #f0f0f0;       /* Text */
+    --zilla-grey: #888888;        /* Subtext */
+
+    /* Spacing */
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+
+    /* Borders */
+    --radius-md: 12px;
+    --radius-lg: 20px;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--zilla-black);
+    color: var(--zilla-white);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+h1, h2, h3, .zilla-font {
+    font-family: 'Anton', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Utilities */
+.text-green { color: var(--zilla-green); }
+.text-orange { color: var(--zilla-orange); }
+.hidden { display: none !important; }
+
+/* Scrollbar Customization (Webkit) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--zilla-black);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--zilla-dark); 
+    border-radius: 4px;
+}

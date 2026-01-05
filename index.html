@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snackzilla | Feed the Beast</title>
+    
+    <link rel="icon" type="image/png" href="assets/logo/snackzilla-logo.png">
+    
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+    <div id="header-container"></div>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <img src="assets/logo/snackzilla-logo.png" alt="Snackzilla Logo" style="width: 150px; margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto;">
+            
+            <h1 class="hero-title">FEED THE <span class="text-green">BEAST</span></h1>
+            <p class="hero-subtitle">Home-cooked flavors. Monster portions.</p>
+            <a href="#menu-meals" class="cta-button">VIEW MENU</a>
+        </div>
+    </section>
+
+    <div id="status-bar" class="status-bar">
+        <span class="status-indicator"></span>
+        <span id="status-text">Checking Kitchen Status...</span>
+    </div>
+
+    <main class="menu-container">
+        
+        <section id="menu-meals" class="category-section">
+            <h2 class="category-title">HEAVY HITTERS <span class="text-orange">(MEALS)</span></h2>
+            <div class="food-grid" id="grid-meals"></div>
+        </section>
+
+        <section id="menu-combos" class="category-section">
+            <h2 class="category-title">MONSTER DEALS <span class="text-green">(COMBOS)</span></h2>
+            <div class="food-grid" id="grid-combos"></div>
+        </section>
+
+        <section id="menu-drinks" class="category-section">
+            <h2 class="category-title">POTIONS <span class="text-green">(DRINKS)</span></h2>
+            <div class="food-grid" id="grid-drinks"></div>
+        </section>
+
+        <section id="menu-desserts" class="category-section">
+            <h2 class="category-title">SWEET TOOTH <span class="text-orange">(DESSERTS)</span></h2>
+            <div class="food-grid" id="grid-desserts"></div>
+        </section>
+
+    </main>
+
+    <footer style="text-align: center; padding: 40px 20px; background: #0a0a0a; margin-top: 50px; border-top: 1px solid #222;">
+        <a href="https://gejo-1.github.io/Portfolio" target="_blank" class="dev-credit">
+            Designed & Built By <span class="dev-name">Gerald Annan</span> 🚀
+        </a>
+    </footer>
+
+    <style>
+        .dev-credit {
+            color: #666;
+            text-decoration: none;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            border: 1px solid #333;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            
+            /* THE PULSE ANIMATION */
+            animation: devPulse 3s infinite ease-in-out;
+        }
+
+        .dev-name {
+            color: #888;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        /* Keyframes for the heartbeat glow */
+        @keyframes devPulse {
+            0% { box-shadow: 0 0 0 rgba(57, 255, 20, 0); border-color: #333; }
+            50% { box-shadow: 0 0 15px rgba(57, 255, 20, 0.2); border-color: var(--zilla-green); }
+            100% { box-shadow: 0 0 0 rgba(57, 255, 20, 0); border-color: #333; }
+        }
+
+        /* Hover: Stops pulsing and stays bright */
+        .dev-credit:hover {
+            border-color: var(--zilla-green);
+            background: rgba(57, 255, 20, 0.1);
+            transform: translateY(-2px);
+            animation: none; /* Stop pulsing so it feels solid when clicked */
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+        }
+
+        .dev-credit:hover .dev-name {
+            color: var(--zilla-green);
+        }
+    </style>
+
+    <div id="cart-overlay" class="cart-overlay hidden"></div>
+
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h2 class="zilla-font">YOUR LOOT</h2>
+            <button id="close-cart" class="close-btn">&times;</button>
+        </div>
+
+        <div id="cart-items-container" class="cart-items-container">
+            <div class="empty-cart-msg">
+                <p>Your belly is empty.</p>
+                <p style="font-size: 3rem; margin: 10px 0;">🦕</p>
+                <p>Feed the Beast!</p>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>TOTAL</span>
+                <span id="cart-total-price" class="text-green zilla-font">GH₵ 0.00</span>
+            </div>
+            <button id="checkout-btn" class="checkout-btn" onclick="goToCheckout()">
+                PROCEED TO CHECKOUT
+            </button>
+        </div>
+    </div>
+
+    <div id="modal-container"></div>
+
+    <script src="data/config.js"></script>
+    <script src="js/componentLoader.js"></script>
+    <script src="js/menuData.js"></script>
+    <script src="js/menuRenderer.js"></script>
+    <script src="js/cart.js"></script>
+    
+    <script type="module" src="js/checkout.js"></script>
+    
+    <script src="js/preorder.js"></script>
+
+</body>
+</html>

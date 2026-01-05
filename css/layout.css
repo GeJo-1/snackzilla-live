@@ -1,0 +1,77 @@
+/* Hero Section */
+/* --- HERO SECTION --- */
+.hero-section {
+    /* Height: 80vh means it takes up 80% of the screen height. 
+       Change to 100vh if you want it to be the ONLY thing they see at first. */
+    height: 80vh; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    /* BACKGROUND MAGIC:
+       1. The linear-gradient adds a dark shadow so text is readable.
+       2. The URL pulls a high-quality food image from Unsplash automatically.
+    */
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(13,13,13,1)), 
+                url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1974&auto=format&fit=crop');
+    
+    background-size: cover;      /* Ensures image fills the whole box */
+    background-position: center; /* Centers the juicy part of the image */
+    background-attachment: fixed; /* PARALLAX EFFECT: Image stays still while you scroll */
+    
+    position: relative;
+}
+
+/* Optional: Make the text pop more */
+.hero-content {
+    z-index: 2;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3); /* Subtle backdrop behind text */
+    backdrop-filter: blur(3px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1;
+    margin-bottom: var(--spacing-sm);
+}
+
+.cta-button {
+    display: inline-block;
+    margin-top: var(--spacing-md);
+    padding: 12px 30px;
+    background-color: var(--zilla-green);
+    color: var(--zilla-black);
+    font-weight: 800;
+    text-decoration: none;
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 1px;
+    clip-path: polygon(10% 0, 100% 0, 100% 80%, 90% 100%, 0 100%, 0 20%); /* Cool shape */
+}
+
+/* Menu Grid */
+.menu-container {
+    padding: var(--spacing-lg) var(--spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.category-section {
+    margin-bottom: 60px;
+}
+
+.category-title {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--zilla-dark);
+    padding-bottom: var(--spacing-sm);
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Responsive Grid */
+    gap: var(--spacing-md);
+}
